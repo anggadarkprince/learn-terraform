@@ -1,0 +1,40 @@
+terraform {
+  required_version = ">= 1.5.0"
+
+  required_providers {
+    digitalocean = {
+      source  = "digitalocean/digitalocean"
+      version = "~> 2.0"
+    }
+  }
+}
+
+provider "digitalocean" {
+  token = var.do_token
+}
+
+locals {
+  servers = {
+    web-1 = "s-1vcpu-512mb-10gb"
+    web-2 = "s-1vcpu-1gb"
+  }
+}
+
+resource "digitalocean_droplet" "web" {
+  for_each = local.servers
+
+  name   = each.key
+  region = var.region
+  size   = each.value
+  image  = var.image
+  tags   = ["terraform", "web"]
+
+  ssh_keys = var.ssh_key_ids
+}
+
+output "server_ips" {
+  value = {
+    for name, droplet in digitalocean_droplet.web :
+    name => droplet.ipv4_address
+  }
+}

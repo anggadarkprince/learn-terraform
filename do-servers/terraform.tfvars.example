@@ -1,0 +1,8 @@
+do_token = "dop_v1_xxxx"
+region = "sgp1"
+droplet_size = "s-1vcpu-512mb-10gb"
+image = "ubuntu-24-04-x64"
+
+ssh_key_ids = [
+  "your_ssh_key_fingerprint_or_id"
+]
